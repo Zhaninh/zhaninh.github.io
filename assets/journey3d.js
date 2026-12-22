@@ -809,6 +809,21 @@
     el.classList.toggle('below', !!below); el.style.transform = 'translate(-50%,' + (below ? '0' : '-100%') + ') translate(' + x.toFixed(1) + 'px,' + xy[1].toFixed(1) + 'px)'; el.style.setProperty('--sx', (xy[0] - x).toFixed(1) + 'px'); el.style.opacity = on ? 1 : 0; }
   function project(o, h, dy) { tmp.copy(o.position); tmp.y += h; tmp.project(cam); return [(tmp.x * .5 + .5) * W, (-tmp.y * .5 + .5) * H - dy]; }
 
+  /* Xe đi theo tay cuộn (22/12/2026): lò xo tắt dần tới hạn, tính trên quãng đường CÓ TRỌNG SỐ (uToP) chứ không trên toạ độ đường.
+     - Vận tốc luôn liên tục: mỗi nấc con lăn chỉ làm xe tăng ga hoặc giảm ga dần, không giật từng nấc.
+     - Cuộn nhanh thì xe vẫn chạy qua đèo, bùng binh, đường xấu theo đúng tỉ lệ chậm của từng đoạn, không nhảy cóc qua.
+     - Có trần tốc độ; ở quá xa đích thì trần nới ra để người đọc không phải chờ lâu. */
+  var vP = 0, uGhi = null;
+  function follow(dt) {
+    if (uGhi === null || Math.abs(uS - uGhi) > .01) vP = 0; /* vừa nhảy tới chỗ khác (bấm mốc, đóng dự án): đứng yên rồi mới đi tiếp */
+    var x = uToP(uS), dich = uToP(uT), w = 4.2, con = Math.min(.1, dt), h;
+    while (con > 1e-4) { h = Math.min(.008, con); con -= h;
+      vP += (w * w * (dich - x) - 2 * w * vP) * h;
+      var tran = Math.max(52 / CWt, Math.abs(dich - x) / 1.6); vP = Math.max(-tran, Math.min(tran, vP)); x += vP * h; }
+    if (Math.abs(dich - x) < 2e-6 && Math.abs(vP) < 2e-5) { x = dich; vP = 0; uS = uT; } else uS = pToU(Math.min(1, Math.max(0, x)));
+    uGhi = uS;
+  }
+
   function carLat(u) { /* xe giữ làn, rồi lượn dần vào vòng quanh đảo theo đường cong trơn (cả vị trí lẫn hướng đều liên tục) */
     var b0 = RW / 2, R = 4.2, A = 1, B = 6.6, l = b0; /* chỉ lượn ra khi đã vào hẳn trong vòng xuyến (bán kính 7,4) */ /* ngoài vòng xuyến xe luôn ở giữa làn */
     for (var q = 0; q < rbU.length; q++) { var du = Math.abs(u - rbU[q]), v;
@@ -829,7 +844,7 @@
     } else if (zm.t === 1) return; /* đang xem dự án: không cần vẽ lại */
     var ze = ease(zm.t);
     if (full) { if (zm.t === 0) uT = scrollU(); } else { tAuto += dt; var cyc = 50, q = (tAuto % cyc) / cyc; uT = U0 + q * (uNow - U0 + 4); canvas.style.opacity = ease(Math.min(q, 1 - q) * 30); }
-    uS = reduce || !full ? uT : uS + (uT - uS) * Math.min(1, dt * 5);
+    if (reduce || !full) uS = uT; else follow(raw);
     var uc = Math.min(uS, uNow), speed = uT - uS;
     /* xe: chạy giữa làn bên phải */
     var p = rpos(uc, carLat(uc)), p2 = rpos(uc + .25, carLat(uc + .25)), t = { x: p2.x - p.x, z: p2.z - p.z }, rg = inRough(uc), bump = rg && uc > rg[0] && uc < rg[1] ? 1 : 0;

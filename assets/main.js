@@ -1,3 +1,9 @@
+/* ===== Bảng màu (22/12/2026): áp ngay khi tệp chạy để trang không nháy màu; người xem chọn ở thanh trên, trình duyệt nhớ lựa chọn.
+   Mở kèm ?mau=noel (reef, navy, dusk, clover) để gửi người khác xem thử một bảng. Thêm bảng mới: thêm khối [data-pal] trong style.css và một dòng ở PAL. */
+var PAL=[['clover','Cỏ bốn lá','Clover',['#FBFDF8','#18241A','#65A21B']],['reef','Rạn san hô','Reef',['#E8F3F6','#0D2B36','#FF8A5C']],['navy','Xanh đêm và kem','Navy and cream',['#101B2E','#F5EDDE','#F0C674']],['dusk','Rừng đêm','Night forest',['#0F1611','#ECF4E6','#A9DB5B']],['noel','Giáng sinh','Christmas',['#FAFBFC','#14463A','#A61E37']]];
+var palGet=function(){var q=(location.search.match(/[?&]mau=([a-z]+)/)||[])[1],s=null;try{s=localStorage.getItem('pal')}catch(e){}var v=q||s||'clover';return PAL.some(function(p){return p[0]===v})?v:'clover'};
+var palSet=function(v,nho){var H=document.documentElement;if(v==='clover')H.removeAttribute('data-pal');else H.setAttribute('data-pal',v);if(nho)try{localStorage.setItem('pal',v)}catch(e){}document.dispatchEvent(new CustomEvent('pal',{detail:v}))};
+palSet(palGet());
 document.addEventListener('DOMContentLoaded',function(){
   var d=document,h=d.querySelector('.name');
   if(h){var i=0;h.innerHTML=h.innerHTML.replace(/(<[^>]+>)|([^\s<]+)/g,function(m,tag,w){return tag?tag:'<span class="w" style="--i:'+(i++)+'">'+w+'</span>'});}
@@ -40,6 +46,38 @@ document.addEventListener('DOMContentLoaded',function(){
         if(c===last)return;last=c;pn.textContent=c;pt.textContent=c?nm[c]:tc.getAttribute('data-home');
         tc.querySelectorAll('.toc-i').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-n')===c)})}
       addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy()}}
+  /* nút bảng màu: đứng ngay trước chữ ngôn ngữ, mở danh sách giống hệt danh sách ngôn ngữ */
+  (function(){var tc=d.querySelector('.toc'),pl=tc&&tc.querySelector('.pill'),lg=pl&&pl.querySelector('.pl');if(!lg)return;
+    var vi=(H.lang||'en').slice(0,2)==='vi',fine=matchMedia('(hover:hover)').matches,tm=null,sw=d.createElement('span'),sep=d.createElement('i'),pop=d.createElement('div');
+    sw.className='pc-sw';sw.innerHTML='<i></i>';sep.className='psep';pl.insertBefore(sw,lg);pl.insertBefore(sep,lg);
+    pop.className='toc-lgpop pill-lgpop pal-pop';pop.setAttribute('role','radiogroup');pop.setAttribute('aria-label',vi?'Bảng màu':'Colour palette');
+    pop.innerHTML='<span class="lgk">'+(vi?PAL.length+' bảng màu':PAL.length+' palettes')+'</span>'+PAL.map(function(p){return '<button type="button" role="radio" data-p="'+p[0]+'"><span class="sw">'+p[3].map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</span>'+(vi?p[1]:p[2])+'</button>'}).join('');
+    tc.appendChild(pop);
+    function dau(){var v=palGet2();pop.querySelectorAll('button').forEach(function(b){var on=b.getAttribute('data-p')===v;b.setAttribute('aria-checked',on?'true':'false');var s=b.querySelector('svg');if(s)s.remove();if(on)b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>')})}
+    function palGet2(){return H.getAttribute('data-pal')||'clover'}
+    function vt(){var a=sw.getBoundingClientRect(),o=(pop.offsetParent||tc).getBoundingClientRect(),nr=d.querySelector('.nav').getBoundingClientRect();pop.style.left=(Math.min(a.left+a.width/2,nr.right-pop.offsetWidth/2)-o.left)+'px'}
+    function mo(){clearTimeout(tm);if(tc.classList.contains('open'))return;dau();vt();tc.classList.remove('lgo');tc.classList.add('palo')}
+    function dong(){tm=setTimeout(function(){tc.classList.remove('palo')},180)}
+    if(fine){[sw,pop].forEach(function(e){e.addEventListener('mouseenter',mo);e.addEventListener('mouseleave',dong)});lg.addEventListener('mouseenter',function(){tc.classList.remove('palo')})}
+    sw.addEventListener('click',function(e){e.stopPropagation();if(tc.classList.contains('palo')&&!fine)tc.classList.remove('palo');else mo()});
+    d.addEventListener('click',function(e){if(!pop.contains(e.target))tc.classList.remove('palo')});
+    addEventListener('keydown',function(e){if(e.key==='Escape')tc.classList.remove('palo')});
+    pop.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;palSet(b.getAttribute('data-p'),true);dau()})})();
+  /* Giáng sinh: mũ trên ảnh chân dung (chỉ trang chủ) và tuyết rơi nhẹ; người đặt máy giảm chuyển động thì không có tuyết */
+  (function(){var cv=null,run=0,mu=null,im=d.querySelector('img.me');
+    function hat(on){if(!on){if(mu){mu.remove();mu=null}return}if(mu||!im)return;
+      mu=d.createElement('div');mu.className='hat';mu.setAttribute('aria-hidden','true');
+      mu.innerHTML='<svg viewBox="0 0 400 300" width="100%" style="display:block;overflow:visible"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D23A50"/><stop offset="1" stop-color="#8F1730"/></linearGradient><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DDE6EA"/></linearGradient></defs><path d="M58 236C66 150 110 60 196 30c58-20 118 4 146 62 8 18 12 38 12 58-20-30-46-44-70-44 34 34 54 80 58 132-88-26-196-28-284-2z" fill="url(#hg)"/><path d="M196 96c30 34 50 78 56 134" fill="none" stroke="#7E1229" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M40 262c-14-18-4-42 20-46 90-22 194-20 282 4 24 6 30 32 14 48-12 14-30 14-46 10-76-20-150-22-226-4-16 4-32 2-44-12z" fill="url(#hw)"/><circle cx="352" cy="160" r="30" fill="url(#hw)"/></svg>';
+      im.parentNode.appendChild(mu);cho();}
+    function cho(){if(!mu||!im)return;var r=im.getBoundingClientRect(),q=im.parentNode.getBoundingClientRect();if(!r.width)return;var w=r.width*.475;mu.style.width=w+'px';mu.style.left=(r.left-q.left+r.width*.568-w*.5)+'px';mu.style.top=(r.top-q.top+r.height*.158-w*.68)+'px';mu.style.rotate='-4deg'}
+    function snow(on){if(!on){run=0;if(cv){cv.remove();cv=null}return}if(cv||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      cv=d.createElement('canvas');cv.className='snow';cv.setAttribute('aria-hidden','true');d.body.appendChild(cv);var x=cv.getContext('2d'),P=[],k=Math.min(2,devicePixelRatio||1),t0=0,my=++run;
+      function size(){cv.width=innerWidth*k;cv.height=innerHeight*k}size();addEventListener('resize',size);
+      var n=Math.round(Math.min(64,innerWidth/20));for(var i=0;i<n;i++)P.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.018+Math.random()*.035,p:Math.random()*6.3});
+      (function ve(t){if(!cv||my!==run)return;requestAnimationFrame(ve);if(d.hidden)return;var dt=Math.min(.05,(t-t0)/1000||0);t0=t;x.clearRect(0,0,cv.width,cv.height);
+        P.forEach(function(f){f.y+=f.v*dt*(1+f.r*.35);if(f.y>1.03){f.y=-.03;f.x=Math.random()}var X=(f.x+Math.sin(t/2600+f.p)*.012)*cv.width,Y=f.y*cv.height;x.beginPath();x.arc(X,Y,f.r*k,0,6.3);x.fillStyle='rgba(148,178,190,'+(.28+f.r*.11).toFixed(2)+')';x.fill()})})(0)}
+    function ap(){var on=H.getAttribute('data-pal')==='noel';hat(on);snow(on)}
+    d.addEventListener('pal',ap);ap();addEventListener('resize',cho);addEventListener('load',function(){cho();setTimeout(cho,900)});if(im&&!im.complete)im.addEventListener('load',cho);if(window.ResizeObserver&&im)new ResizeObserver(cho).observe(im)})();
   /* chất kính: khúc xạ ở mép (chỉ trình duyệt nhân Chromium hỗ trợ bộ lọc SVG cho backdrop-filter) và tông tự đổi theo nền phía sau topbar */
   (function(){var nav=d.querySelector('.nav');if(!nav)return;
     if(navigator.userAgentData&&matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var NS='http://www.w3.org/2000/svg',defs=d.createElementNS(NS,'svg'),cache={},n=0;defs.id='lens-defs';d.body.appendChild(defs);

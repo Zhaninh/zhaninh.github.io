@@ -24,10 +24,14 @@ A static site with no framework and no build toolchain beyond Python 3.
 ```
 build.py              content (both languages) + page templates -> writes every .html file
 assets/style.css      design tokens and all styles (design rules are in the header comment)
-assets/main.js        small page effects (reveal on scroll, menu, typed line)
+assets/main.js        small page effects (reveal on scroll, menu, typed line) and the colour palettes
 assets/journey3d.js   the 3D journey map
 assets/three.min.js   three.js r160 (vendored)
 ```
+
+Colour palettes live in `assets/style.css` (one `[data-pal="…"]` block each, colours only as variables) and in the
+`PAL` list at the top of `assets/main.js`. The default palette is `:root`. Add `?mau=reef`, `navy`, `dusk` or `noel`
+to any address to preview a palette.
 
 To change content, edit the data at the top of `build.py` (`WORK`, `PUBS`, `JOURNEY`,
 `STAGE_PROJECTS`, `ABOUT`) and regenerate:
