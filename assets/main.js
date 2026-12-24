@@ -162,3 +162,12 @@ document.addEventListener('DOMContentLoaded',function(){
     var im=anh(fr);if(!im)return;ten(im);if(vt.types)vt.types.add('ra');
     var het=function(){ten(null)};vt.finished.then(het,het)});
 })();
+/* Tên cho trình đọc màn hình: ảnh trong album, nút mục lục, các thanh liên kết */
+(function(){
+  var d=document,vi=d.documentElement.lang==='vi',n=function(q,t){d.querySelectorAll(q).forEach(function(e){e.setAttribute('aria-label',t)})};
+  d.querySelectorAll('.hgm').forEach(function(m){
+    var s=m.closest('section,[id]'),h=s&&s.querySelector('h2,h3'),t=h?h.textContent.trim():'',b=m.querySelectorAll('.hg-i');
+    b.forEach(function(e,i){e.setAttribute('aria-label',(vi?'Xem ảnh lớn ':'View full-size photo ')+(i+1)+'/'+b.length+(t?': '+t:''))})});
+  d.querySelectorAll('.toc .pill').forEach(function(e){e.removeAttribute('aria-label');e.setAttribute('aria-description',vi?'Mục lục':'Menu')});
+  n('nav.kl',vi?'Liên kết nhanh':'Quick links');n('nav.fl',vi?'Liên kết cuối trang':'Footer links');n('nav.mx-links',vi?'Hồ sơ':'Profiles');n('nav.pj-btns',vi?'Tài liệu của công trình':'Publication links');
+})();

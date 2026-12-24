@@ -6,7 +6,7 @@
    (5) bản đồ hành trình 3D. Màu nhấn lấy đúng từ icon cỏ bốn lá: #65A21B, #8BC02B.
    Bảng màu: mỗi bảng chỉ khai báo lại các biến dưới đây (khối [data-pal] ở cuối tệp). Không viết mã màu ở chỗ khác. */
 :root{
-  --paper:#FBFDF8; --card:#FFFFFF; --ink:#18241A; --ink2:#46554A; --mute:#7C8A7F; --line:#DFEAD7;
+  --paper:#FBFDF8; --card:#FFFFFF; --ink:#18241A; --ink2:#46554A; --mute:#647267; --line:#DFEAD7;
   --leaf:#3F7F12; --leaf-mid:#65A21B; --leaf-bright:#8BC02B; --leaf-soft:#EAF5DA; --leaf-tint:#F4FAEA;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
@@ -1523,7 +1523,7 @@ img,picture,figure img{-webkit-user-select:none;user-select:none}
 [data-pal="forest"]{--paper:#F4F6EA;--card:#FEFFFA;--ink:#15261B;--ink2:#3B4E3F;--mute:#5E6F62;--line:#D3DDC1;--leaf:#2C6537;--leaf-mid:#6E9A35;--leaf-bright:#D0B63F;--leaf-soft:#E3ECCB;--leaf-tint:#ECF2DB;
   --btn:#1D3B2A;--btn-hover:#2B5440;--night:#13291D;--on-night:#EEF3DF;--glow:#E6D98A;--glow2:#F5ECB5;--on-glow:#15261B;--lime:#E6D98A;--lime2:#C9B458;--btn-acc:#DCC45E;--chh:#E6EDD3;--chh-l:#D3DFB9;--disc1:#FFFBE0;--disc2:#DCE6A4;--disc3:#8FAF62;--band:#E9EFD9;
   --t1:#DFE8CA;--t2:#B4C993;--t3:#76964F;--t4:#44683B;--t5:#1F3A29;--k1:#A9BE4B;--k2:#FFF6C4;--k3:#6A543C;--k4:#C98A2E;--sky:linear-gradient(#DCE8C0,#EEF3DC 46%,#F4F6EA)}
-[data-pal="reef"]{--paper:#F7FBFC;--card:#FFFFFF;--ink:#0D2B36;--ink2:#38525C;--mute:#5F7780;--line:#D3E3E8;--leaf:#B83A16;--leaf-mid:#DE5A35;--leaf-bright:#FF8A5C;--leaf-soft:#FCE6DD;--leaf-tint:#E8F3F6;
+[data-pal="reef"]{--paper:#F7FBFC;--card:#FFFFFF;--ink:#0D2B36;--ink2:#38525C;--mute:#546B74;--line:#D3E3E8;--leaf:#B83A16;--leaf-mid:#DE5A35;--leaf-bright:#FF8A5C;--leaf-soft:#FCE6DD;--leaf-tint:#E8F3F6;
   --btn:#0E3A48;--btn-hover:#175468;--night:#0D303C;--on-night:#E3F1F4;--glow:#FFB596;--glow2:#FFD0BC;--on-glow:#0D2B36;--lime:#FFB596;--lime2:#FF8A5C;--btn-acc:#FF9E76;--chh:#E3F1F5;--chh-l:#CFE6ED;--disc1:#EAF6F9;--disc2:#BFE0E8;--disc3:#8CC3D0;--band:#E9F4F7;
   --t1:#CBE6ED;--t2:#97CCD9;--t3:#5BA6B8;--t4:#2F7F94;--t5:#0E3A48;--k1:#F4744A;--k2:#D9527C;--k3:#EDB04A;--k4:#8B78CC;--sky:linear-gradient(#C3E6EE,#DDF1F5 40%,#EEF8FA 78%,#F7FBFC)}
 [data-pal="navy"]{--paper:#101B2E;--card:#17253C;--ink:#F5EDDE;--ink2:#CBD0D8;--mute:#9AA8BC;--line:#2B3C58;--leaf:#F0C674;--leaf-mid:#DDAE55;--leaf-bright:#F0C674;--leaf-soft:#25364F;--leaf-tint:#0C1626;
@@ -1682,3 +1682,7 @@ html:active-view-transition-type(ra)::view-transition-group(bia){animation:tranh
   .x-s .x-body>ol>li::after{content:"";position:absolute;right:-28px;top:-2px;width:28px;border-top:2px dashed color-mix(in srgb,var(--leaf-mid) 40%,var(--line))}
   .x-s .x-body>ol>li:nth-child(3n)::after,.x-s .x-body>ol>li:last-child::after{display:none}
 }
+/* 8. Chữ phụ đủ đậm để đọc (tương phản ≥ 4,5; số lớn ≥ 3) */
+.sh-n{color:#5E9819}
+[data-pal="forest"] .sh-n{color:#648E2E}
+[data-pal="reef"] .sh-n,[data-pal="navy"] .sh-n,[data-pal="dusk"] .sh-n,[data-pal="noel"] .sh-n{color:var(--leaf-mid)}
