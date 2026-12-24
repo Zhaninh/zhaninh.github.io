@@ -668,7 +668,7 @@ def shell(lang, key, path, title, body, extra=''):
 {seo(lang, key, path, twin, title)}<link rel="icon" href="{a('assets/clover.svg')}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{a('assets/style.css')}?v={VER}"></head><body>
+<style>@view-transition{{navigation:auto}}</style><link rel="stylesheet" href="{a('assets/style.css')}?v={VER}"></head><body>
 {toc_html(lang, path, key, twin)}
 <main>{body}</main>
 <footer class="foot"><div class="wrap"><div class="ftop">
@@ -705,7 +705,11 @@ def _hide_mail(s):  # email không nằm nguyên văn trong HTML; main.js ghép 
         s = s.replace(m, f'<span class="mx" data-m="{enc}">{u} [at] {d.replace(".", " [dot] ")}</span>')
     return s
 
+EN_TITLE = {'NTCoral (tên bài đang hoàn thiện)': 'NTCoral (working title)'}  # tên bài tạm trong PUBS viết bằng tiếng Việt; trang tiếng Anh dùng bản dịch này
+
 def write(path, s):
+    if not path.startswith('vi/'):
+        for a, b in EN_TITLE.items(): s = s.replace(a, b)
     full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True); open(full, 'w').write(_hide_mail(_bust(nobreak(s))) if path.endswith('.html') else s)
 
 def nbsp_ph(x):  # giữ các cụm tên riêng không bị ngắt dòng

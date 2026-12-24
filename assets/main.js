@@ -144,3 +144,21 @@ document.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('contextmenu',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('img,picture,canvas,svg,figure,video')||getComputedStyle(t).backgroundImage!=='none'||(t.querySelector&&t.querySelector(':scope > img')))e.preventDefault()},true);
   document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()});
 })();
+
+/* bước vào tranh (25/12/2026): bấm một ảnh dự án thì chính bức ảnh đó phóng ra kín màn hình rồi mở sang trang dự án; bấm quay lại thì khung tranh thu về đúng chỗ cũ trong danh sách.
+   Dùng chuyển cảnh giữa hai trang có sẵn của trình duyệt (khai báo ở đầu mỗi trang và cuối style.css); trình duyệt chưa có thì mở trang như thường. */
+(function(){
+  if(!('onpagereveal' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var KV=/\/(work|cong-viec|publications|cong-bo)\/[^\/]+\.html$/,d=document,gan=null;
+  function nho(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(_){}return null}
+  function duong(u){try{return new URL(u,location.href).pathname}catch(_){return ''}}
+  function trong(e){if(!e)return false;var r=e.getBoundingClientRect();return r.width>40&&r.bottom>90&&r.top<innerHeight-20}
+  function anh(p){return [].slice.call(d.querySelectorAll('main a[href] img')).filter(function(x){return duong(x.closest('a').href)===p&&trong(x)})[0]} /* ảnh của cùng dự án đang hiện trên màn hình */
+  function ten(e){if(gan)gan.style.viewTransitionName='';gan=e;if(e)e.style.viewTransitionName='bia'}
+  addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button||!e.target.closest)return;var a=e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.classList.contains('js-back')||a.closest('.j3d-card'))return;
+    var p=duong(a.href),im=a.querySelector('img')||anh(p);if(p===location.pathname||!KV.test(p)||!trong(im))return;ten(im);nho('ra:'+p,'1')},true);
+  addEventListener('pagereveal',function(e){var vt=e.viewTransition;ten(null);if(!vt)return;
+    var ac=window.navigation&&navigation.activation,fr=ac&&ac.from&&ac.from.url?duong(ac.from.url):'';if(!KV.test(fr)||fr===location.pathname||!nho('ra:'+fr))return;nho('ra:'+fr,null);
+    var im=anh(fr);if(!im)return;ten(im);if(vt.types)vt.types.add('ra');
+    var het=function(){ten(null)};vt.finished.then(het,het)});
+})();

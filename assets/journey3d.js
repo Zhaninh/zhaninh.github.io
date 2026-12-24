@@ -204,7 +204,7 @@
     for (var k2 = 0; k2 < 16; k2++) { /* đá lộ ra trên sườn dốc */
       var ru = PASS[0] + 2 + rnd() * (PASS[1] - PASS[0] - 4), ro = -(6 + rnd() * 9), rp = pos(ru, ro); if (rp.y < .6) continue;
       var rk = mesh(new T.DodecahedronGeometry(.45 + rnd() * .7, 0), M(k2 % 3 ? 0xA7AEA3 : 0x8C9489), rp.x, rp.y + .1, rp.z); rk.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); rk.scale.y = .7; scene.add(rk); claim(rp.x, rp.z, .9); }
-    slope(PASS[0] - 4, true, 'Đèo AI Valley'); slope((PASS[0] + PASS[1]) / 2 + 3, false, 'Xuống dốc');
+    var vie = (document.documentElement.lang || 'en').slice(0, 2) === 'vi'; slope(PASS[0] - 4, true, vie ? 'Đèo AI Valley' : 'AI Valley Pass'); slope((PASS[0] + PASS[1]) / 2 + 3, false, vie ? 'Xuống dốc' : 'Downhill');
   })();
   scene.add(ribbon(RS, uNow, RW + .32, .1, 0, M(C.shoulder, SM)));
   scene.add(ribbon(RS, uNow, RW, .12, 0, M(C.road, { flatShading: false, roughness: .95 })));
@@ -686,6 +686,8 @@
     miles.forEach(function (m) { var el = document.createElement(m.spot ? 'button' : 'div'); el.className = 'j3d-ms' + (m.place ? ' place' : '') + (m.fut ? ' next' : '') + (m.spot ? ' tap' : ''); if (m.spot) { el.type = 'button'; el.addEventListener('click', function () { goTo(m.sp); }); } el.innerHTML = m.label + '<i></i>'; labBox.appendChild(el); m.el = el; });
   }
   var cur = '', pinned = null, dismissed = null;
+  var VI = (document.documentElement.lang || 'en').slice(0, 2) === 'vi', GOC = (document.querySelector('script[src*="journey3d"]') || {}).src || '';
+  function bia(p) { return p && p.slug && GOC ? '<img src="' + new URL('projects/' + p.slug + '.webp', GOC).href.split('?')[0] + '" alt="" loading="lazy" onerror="this.remove()">' : ''; } /* ảnh bìa dự án, cùng tệp với trang dự án */
   function stageHead(k) { return '<b>' + root.getAttribute('data-stage') + '</b>' + String(k + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'); }
   function swapCard(key, fill, nextCls) {
     if (!card || key === cur) return; var first = cur === ''; cur = key;
@@ -697,8 +699,10 @@
     swapCard('s' + k, function () {
       card.querySelector('.k').innerHTML = stageHead(k) + '  ·  ' + (s.when || root.getAttribute('data-unknown'));
       card.querySelector('h3').textContent = s.title;
-      var pj = (s.projects || []).map(function (p, j) { return '<button type="button" data-pj="' + k + ',' + j + '"><span>' + p.title + '</span><span>→</span></button>'; }).join('');
-      card.querySelector('.tx').innerHTML = s.paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + (s.lesson ? '<p class="lesson"><span>' + root.getAttribute('data-bump') + '</span>' + s.lesson + '</p>' : '') + '<button type="button" class="more">' + root.getAttribute('data-more') + '</button>' + (pj ? '<div class="pj"><span class="mono">' + root.getAttribute('data-pin') + '</span>' + pj + '</div>' : '');
+      var pj = (s.projects || []).map(function (p, j) { return '<button type="button" data-pj="' + k + ',' + j + '">' + bia(p) + '<span class="pt"><b>' + p.title + '</b>' + (p.when ? '<small>' + p.when + '</small>' : '') + '</span><span>→</span></button>'; }).join('');
+      var ms = miles.map(function (m, q) { return m.spot && m.sp && m.sp.k === k ? '<button type="button" data-ms="' + q + '">' + m.label + '</button>' : ''; }).join('');
+      card.querySelector('.tx').innerHTML = s.paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + (s.lesson ? '<p class="lesson"><span>' + root.getAttribute('data-bump') + '</span>' + s.lesson + '</p>' : '') + '<button type="button" class="more">' + root.getAttribute('data-more') + '</button>' + (pj ? '<div class="pj"><span class="mono">' + root.getAttribute('data-pin') + '</span>' + pj + '</div>' : '')
+        + (ms ? '<div class="pj moc"><span class="mono">' + (VI ? 'cột mốc trên chặng này' : 'milestones on this stretch') + '</span><div>' + ms + '</div></div>' : '');
     }, k > nowIdx);
   }
   function setSpot(sp) {
@@ -706,7 +710,7 @@
     swapCard('p' + i, function () {
       card.querySelector('.k').innerHTML = stageHead(sp.k) + '  ·  ' + root.getAttribute(isP ? 'data-sp-proj' : 'data-sp-ms') + (d.when ? '  ·  ' + d.when : '');
       card.querySelector('h3').textContent = d.title;
-      card.querySelector('.tx').innerHTML = '<p>' + (isP ? d.sub : d.text) + '</p>' + (isP && d.role ? '<p class="lesson mine"><span>' + root.getAttribute('data-sp-mine') + '</span>' + d.role + '</p>' : '') + '<button type="button" class="more">' + root.getAttribute('data-more') + '</button>'
+      card.querySelector('.tx').innerHTML = (isP ? '<a class="bia" href="' + d.url + '" tabindex="-1" aria-hidden="true">' + bia(d) + '</a>' : '') + '<p>' + (isP ? d.sub : d.text) + '</p>' + (isP && d.role ? '<p class="lesson mine"><span>' + root.getAttribute('data-sp-mine') + '</span>' + d.role + '</p>' : '') + '<button type="button" class="more">' + root.getAttribute('data-more') + '</button>'
         + (d.url ? '<a class="go" href="' + d.url + '">' + root.getAttribute(isP ? 'data-sp-open' : 'data-sp-story') + ' <i>→</i></a>' : '')
         + '<button type="button" class="back">← ' + root.getAttribute('data-sp-back') + '</button>';
     }, false);
@@ -727,6 +731,10 @@
     document.documentElement.style.overflow = 'hidden';
     if (!instant) try { history.pushState({ j3d: 1 }, '', '#' + pj.slug); pushed = true; } catch (e) {}
   }
+  function vao(a, url) { /* bước vào công trình: máy quay tiến lại gần vật thể, thẻ và nhãn lùi đi, rồi trang dự án mở ra từ chính giữa màn hình */
+    if (zm.a) return; zm.a = a; zm.dir = 1; zm.url = url; zm.tg.set(a.o.position.x, a.h * .42, a.o.position.z); zm.z = Math.min(5.2, VH * .62 / Math.max(a.h, 4.5));
+  }
+  addEventListener('pageshow', function (e) { if (!e.persisted || !zm.url) return; zm.url = null; zm.di = 0; zm.a = null; zm.dir = 0; zm.t = 0; root.classList.remove('zooming'); });
   function closeP(fromPop) {
     if (!zm.a) return; panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); zm.dir = -1; zm.a = null; document.documentElement.style.overflow = '';
     var was = pushed; pushed = false;
@@ -740,6 +748,9 @@
       var t = e.target.closest ? e.target : null; if (!t) return;
       if (t.closest('.more')) { var f = card.classList.toggle('full'); t.closest('.more').textContent = root.getAttribute(f ? 'data-less' : 'data-more'); return; }
       if (t.closest('.back')) { dismissed = pinned || spots[+cur.slice(1)] || null; pinned = null; return; }
+      var mb = t.closest('[data-ms]'); if (mb) { goTo(miles[+mb.getAttribute('data-ms')].sp); return; }
+      var lk = t.closest('a[href]'), sp0 = pinned || spots[+cur.slice(1)] || null;
+      if (lk && sp0 && sp0.type === 'proj' && !reduce && !stacked && !(e.metaKey || e.ctrlKey || e.shiftKey || e.button)) { e.preventDefault(); vao(sp0.a, lk.href); return; }
       var b = t.closest('[data-pj]'); if (!b) return; var q = b.getAttribute('data-pj').split(','); anchors.forEach(function (a) { if (a.s === +q[0] && a.j === +q[1]) goTo(a.spot); });
     });
     var ray = new T.Raycaster(), ndc = new T.Vector2(), lastMove = 0;
@@ -837,8 +848,9 @@
 
     var raw = clock.getDelta(), dt = Math.min(.05, raw), tm = clock.elapsedTime, k;
     if (zm.dir) {
-      zm.t = reduce ? (zm.dir > 0 ? 1 : 0) : Math.min(1, Math.max(0, zm.t + zm.dir * Math.min(.12, raw) / (zm.dir > 0 ? 1.5 : 1)));
-      if (zm.dir > 0 && zm.t > .42 && !panel.classList.contains('open')) { panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); }
+      zm.t = reduce ? (zm.dir > 0 ? 1 : 0) : Math.min(1, Math.max(0, zm.t + zm.dir * Math.min(.12, raw) / (zm.url ? 1.15 : zm.dir > 0 ? 1.5 : 1)));
+      if (zm.url) { if (zm.t > .72) { var di = zm.url; zm.dir = 0; if (!zm.di) { zm.di = 1; location.href = di; } } }
+      else if (zm.dir > 0 && zm.t > .42 && !panel.classList.contains('open')) { panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); }
       if ((zm.dir > 0 && zm.t === 1) || (zm.dir < 0 && zm.t === 0)) zm.dir = 0;
       root.classList.toggle('zooming', zm.t > 0);
     } else if (zm.t === 1) return; /* đang xem dự án: không cần vẽ lại */
