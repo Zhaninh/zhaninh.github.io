@@ -25,16 +25,18 @@ A static site with no framework and no build toolchain beyond Python 3.
 build.py              content (both languages) + page templates -> writes every .html file
 assets/style.css      design tokens and all styles (design rules are in the header comment)
 assets/main.js        small page effects (reveal on scroll, menu, typed line) and the colour palettes
+assets/ambient.js     the natural phenomenon of each extra palette (loaded only when one is chosen)
 assets/journey3d.js   the 3D journey map
 assets/three.min.js   three.js r160 (vendored)
 check_design.py       checks the design rules before a push
 ```
 
-Colour palettes live in `assets/style.css` (one `[data-pal="…"]` block each, colours only as variables) and in the
-`PAL` list at the top of `assets/main.js`. The default palette is `:root`. Add `?mau=forest`, `reef`, `navy`, `dusk`
-or `noel` to any address to preview a palette. A palette is felt through colour and light only: no drawings, icons,
-particles, patterns or glows in the background. Run `python3 check_design.py` before pushing; it checks these rules and
-the text contrast of every palette.
+The default look (`clover`, the `:root` block of `assets/style.css`) is the original design and stays as it is: grid
+paper, ruled disc, slow orbit, running light around the Journey button, marker highlights, full-colour logo.
+The other palettes keep all of that, change only the colours (one `[data-pal="…"]` block each, plus a line in `PAL` at
+the top of `assets/main.js`) and add one natural phenomenon each in `assets/ambient.js`: leaf shadows, water light,
+stars, fireflies, snow that settles on buttons and cards. No drawings or icons in the background. Add `?mau=forest`,
+`reef`, `navy`, `dusk` or `noel` to any address to preview a palette. Run `python3 check_design.py` before pushing.
 
 To change content, edit the data at the top of `build.py` (`WORK`, `PUBS`, `JOURNEY`,
 `STAGE_PROJECTS`, `ABOUT`) and regenerate:

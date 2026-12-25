@@ -87,8 +87,8 @@
   var sc = sun.shadow.camera; sc.left = -70; sc.right = 70; sc.top = 70; sc.bottom = -70; sc.near = 1; sc.far = 200; sun.shadow.bias = -0.0008;
   scene.add(sun, sun.target);
   /* trời theo bảng màu của trang: bảng nền tối thì cả bản đồ dịu xuống như lúc chạng vạng, cây cỏ không chói trên nền đêm */
-  function denTheoMau() { var p = document.documentElement.getAttribute('data-pal'), toi = p === 'navy' || p === 'dusk';
-    troi.intensity = toi ? .78 : 1.55; sun.intensity = toi ? 1.15 : 2.1; sun.color.setHex(p === 'navy' ? 0xDCE6FF : p === 'dusk' ? 0xF1F2DC : 0xffffff); if (doi) doi.color.setHex(p === 'navy' ? 0x27344A : p === 'dusk' ? 0x2A352B : 0xffffff); }
+  function denTheoMau() { var p = document.documentElement.getAttribute('data-pal'), toi = p === 'navy' || p === 'dusk' || p === 'noel';
+    troi.intensity = toi ? .78 : 1.55; sun.intensity = toi ? 1.15 : 2.1; sun.color.setHex(p === 'navy' ? 0xDCE6FF : p === 'dusk' ? 0xF1F2DC : p === 'noel' ? 0xFFEBCF : 0xffffff); if (doi) doi.color.setHex(p === 'navy' ? 0x27344A : p === 'dusk' ? 0x2A352B : p === 'noel' ? 0x24423A : 0xffffff); }
   denTheoMau(); document.addEventListener('pal', denTheoMau);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
   var ground = new T.Mesh(new T.PlaneGeometry(900, 900), new T.ShadowMaterial({ opacity: .11 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
