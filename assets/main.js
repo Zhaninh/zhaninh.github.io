@@ -89,14 +89,14 @@ function anh(){var c=getComputedStyle(d.body).backgroundColor.match(/[\d.]+/g)||
       var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(all,200)});setTimeout(all,60);if(window.ResizeObserver){var rt2,ro=new ResizeObserver(function(es){clearTimeout(rt2);rt2=setTimeout(function(){es.forEach(function(e){lens(e.target)})},250)});d.querySelectorAll('.nav,.toc-panel').forEach(function(e){ro.observe(e)})}
       d.querySelectorAll('.pill,.toc-i,.toc-pp,.pill .pl').forEach(function(e){e.addEventListener('pointerenter',function(){setTimeout(all,30)},{passive:true});e.addEventListener('click',function(){setTimeout(all,30)})})}
   })();
-  /* trang chủ: cụm ảnh cao đúng bằng cụm chữ (từ "Xin chào" đến nút hành trình), hai cụm tạo thành một khối chữ nhật */
+  /* trang chủ: cụm ảnh cao đúng bằng cụm chữ (từ "Xin chào" đến nút hành trình), hai cụm tạo thành một khối chữ nhật; vành ngoài không tràn khỏi cột */
   (function(){var hl=d.querySelector('.hero-l'),pf=d.querySelector('.pfig');if(!hl||!pf)return;
     var im=pf.querySelector('img.me'),ob=pf.querySelector('.orbit');
     function vis(){var ty=0;try{ty=new DOMMatrix(getComputedStyle(pf).transform).m42}catch(_){}var t=im.getBoundingClientRect(),p=ob.offsetParent.getBoundingClientRect(),ot=p.top+ob.offsetTop;return [Math.min(t.top,ot)-ty,Math.max(t.bottom,ot+ob.offsetHeight)-ty]}
     function fit(){pf.style.position='relative';pf.style.top='0px';if(innerWidth<=820){pf.style.width='';return}var at=function(e){var y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y-scrollY},f0=hl.firstElementChild,l0=hl.lastElementChild,a={top:at(f0)},b={bottom:at(l0)+l0.offsetHeight+Math.round(Math.min(22,Math.max(10,(at(l0)+l0.offsetHeight-at(f0))*.03)))},h=b.bottom-a.top,col=pf.parentElement.getBoundingClientRect().width-hl.getBoundingClientRect().width-24;
-      for(var k=0;k<2;k++){var w=pf.getBoundingClientRect().width,v=vis();pf.style.width=Math.round(Math.max(220,Math.min(w*h/(v[1]-v[0]),col,520)))+'px'}
+      for(var k=0;k<2;k++){var w=pf.getBoundingClientRect().width,v=vis();pf.style.width=Math.round(Math.max(220,Math.min(w*h/(v[1]-v[0]),(col+16)*w/Math.max(w,ob.offsetWidth),520)))+'px'}
       var v2=vis();pf.style.top=Math.round((a.top+b.bottom)/2-(v2[0]+v2[1])/2)+'px'}
-    fit();addEventListener('resize',fit);addEventListener('load',fit);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit)})();
+    fit();addEventListener('resize',fit);addEventListener('load',fit);d.addEventListener('pal',fit);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit)})();
   /* thanh tiến độ cuộn */
   var bar=d.createElement('div');bar.className='bar';d.body.appendChild(bar);
   function sc(){var m=d.documentElement.scrollHeight-innerHeight;bar.style.setProperty('--p',m>0?scrollY/m:0)}addEventListener('scroll',sc,{passive:true});sc();
