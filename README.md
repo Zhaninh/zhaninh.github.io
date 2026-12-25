@@ -27,11 +27,14 @@ assets/style.css      design tokens and all styles (design rules are in the head
 assets/main.js        small page effects (reveal on scroll, menu, typed line) and the colour palettes
 assets/journey3d.js   the 3D journey map
 assets/three.min.js   three.js r160 (vendored)
+check_design.py       checks the design rules before a push
 ```
 
 Colour palettes live in `assets/style.css` (one `[data-pal="…"]` block each, colours only as variables) and in the
-`PAL` list at the top of `assets/main.js`. The default palette is `:root`. Add `?mau=reef`, `navy`, `dusk` or `noel`
-to any address to preview a palette.
+`PAL` list at the top of `assets/main.js`. The default palette is `:root`. Add `?mau=forest`, `reef`, `navy`, `dusk`
+or `noel` to any address to preview a palette. A palette is felt through colour and light only: no drawings, icons,
+particles, patterns or glows in the background. Run `python3 check_design.py` before pushing; it checks these rules and
+the text contrast of every palette.
 
 To change content, edit the data at the top of `build.py` (`WORK`, `PUBS`, `JOURNEY`,
 `STAGE_PROJECTS`, `ABOUT`) and regenerate:

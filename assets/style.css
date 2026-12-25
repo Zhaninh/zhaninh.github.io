@@ -1506,10 +1506,10 @@ img,picture,figure img{-webkit-user-select:none;user-select:none}
    Luật: không thêm hình minh hoạ, hạt bay, hoa văn, bóng phát sáng, viền chạy màu. Muốn đổi cảm giác thì đổi màu và khoảng trống.
    --tren: màu đầu trang, tan dần vào --paper. --sang: ánh sáng sau chân dung. --day, --day-*: chân trang. */
 :root{--tren:#EFF3E4;--sang:rgba(255,255,255,.95);--day:#1C2A1B;--day-ink:#EEF1E4;--day-ink2:#BFC9B4;--day-mute:#97A48D;--day-line:rgba(238,241,228,.16);--day-acc:#C9D8A0}
-[data-pal="forest"]{--paper:#F2F3EA;--card:#FAFAF4;--ink:#17251C;--ink2:#41503F;--mute:#5E6B59;--line:#D6DAC8;--leaf:#6E5119;--leaf-mid:#94743A;--leaf-bright:#B4935A;--leaf-soft:#E6E6D5;--leaf-tint:#ECEDE0;
+[data-pal="forest"]{--paper:#F2F3EA;--card:#FAFAF4;--ink:#17251C;--ink2:#41503F;--mute:#515E4D;--line:#D6DAC8;--leaf:#6E5119;--leaf-mid:#94743A;--leaf-bright:#B4935A;--leaf-soft:#E6E6D5;--leaf-tint:#ECEDE0;
   --btn:#24402F;--btn-hover:#1A3023;--night:#1F3529;--on-night:#EFEEDF;--glow:#D9C08C;--glow2:#E6D5AE;--on-glow:#17251C;--btn-acc:#D9C08C;--chh:#E4E7D6;--chh-l:#CFD5BC;--disc1:#A9B79D;--disc2:#7F9479;--disc3:#54705A;--band:#E9EBDD;
   --tren:#CDD7C4;--sang:rgba(250,246,226,.85);--day:#1F3529;--day-ink:#EFEEDF;--day-ink2:#C2CBB9;--day-mute:#9BA995;--day-line:rgba(239,238,223,.16);--day-acc:#D9C08C}
-[data-pal="reef"]{--paper:#F4F8F7;--card:#FFFFFF;--ink:#0E2D34;--ink2:#3A545A;--mute:#546C72;--line:#D3E1E1;--leaf:#9E3D27;--leaf-mid:#C0654C;--leaf-bright:#DE8E77;--leaf-soft:#E2EEED;--leaf-tint:#EBF4F3;
+[data-pal="reef"]{--paper:#F4F8F7;--card:#FFFFFF;--ink:#0E2D34;--ink2:#3A545A;--mute:#4A6167;--line:#D3E1E1;--leaf:#9E3D27;--leaf-mid:#C0654C;--leaf-bright:#DE8E77;--leaf-soft:#E2EEED;--leaf-tint:#EBF4F3;
   --btn:#124650;--btn-hover:#0C343C;--night:#103C46;--on-night:#EAF4F3;--glow:#F0B5A2;--glow2:#F6CDBF;--on-glow:#0E2D34;--btn-acc:#F0B5A2;--chh:#E1EEEE;--chh-l:#C6DEDF;--disc1:#C6E0DF;--disc2:#93C2C4;--disc3:#5C9AA0;--band:#E9F2F1;
   --tren:#C9E1E2;--sang:rgba(255,255,255,.8);--day:#103C46;--day-ink:#EAF4F3;--day-ink2:#B5CFD1;--day-mute:#8FB0B4;--day-line:rgba(234,244,243,.17);--day-acc:#F0B5A2}
 [data-pal="navy"]{--paper:#111A2B;--card:#182338;--ink:#F2EBDD;--ink2:#C6C9CF;--mute:#98A2B3;--line:#2A364D;--leaf:#DCC393;--leaf-mid:#BFA574;--leaf-bright:#DCC393;--leaf-soft:#222F47;--leaf-tint:#0E1625;
