@@ -82,10 +82,14 @@
 
   /* ---------- cảnh ---------- */
   var scene = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, -300, 500);
-  scene.add(new T.HemisphereLight(0xffffff, 0xEAF8DA, 1.55));
+  var troi = new T.HemisphereLight(0xffffff, 0xEAF8DA, 1.55), doi = null; scene.add(troi);
   var sun = new T.DirectionalLight(0xffffff, 2.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   var sc = sun.shadow.camera; sc.left = -70; sc.right = 70; sc.top = 70; sc.bottom = -70; sc.near = 1; sc.far = 200; sun.shadow.bias = -0.0008;
   scene.add(sun, sun.target);
+  /* trời theo bảng màu của trang: bảng nền tối thì cả bản đồ dịu xuống như lúc chạng vạng, cây cỏ không chói trên nền đêm */
+  function denTheoMau() { var p = document.documentElement.getAttribute('data-pal'), toi = p === 'navy' || p === 'dusk';
+    troi.intensity = toi ? .78 : 1.55; sun.intensity = toi ? 1.15 : 2.1; sun.color.setHex(p === 'navy' ? 0xDCE6FF : p === 'dusk' ? 0xF1F2DC : 0xffffff); if (doi) doi.color.setHex(p === 'navy' ? 0x27344A : p === 'dusk' ? 0x2A352B : 0xffffff); }
+  denTheoMau(); document.addEventListener('pal', denTheoMau);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
   var ground = new T.Mesh(new T.PlaneGeometry(900, 900), new T.ShadowMaterial({ opacity: .11 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
@@ -182,7 +186,7 @@
       var f = Math.min(1, Math.floor(h / PH * 6 + .35) / 6 * 1.05); H.push(h); P.push(X, h - .03, Z); var g0 = Math.min(1, h / PH); CL.push(.86 - .22 * g0, .93 - .14 * g0, .70 - .25 * g0, Math.min(1, h / .9)); }
     for (iz = 0; iz < nz - 1; iz++) for (var ix2 = 0; ix2 < nx - 1; ix2++) { var a0 = iz * nx + ix2, b0 = a0 + nx; if (H[a0] + H[a0 + 1] + H[b0] + H[b0 + 1] < .002) continue; I.push(a0, b0, a0 + 1, a0 + 1, b0, b0 + 1); }
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(CL, 4)); g.setIndex(I); g.computeVertexNormals();
-    var hill = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, transparent: true, depthWrite: true, flatShading: false, roughness: 1 })); hill.receiveShadow = true; scene.add(hill);
+    var hill = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, transparent: true, depthWrite: true, flatShading: false, roughness: 1 })); hill.receiveShadow = true; scene.add(hill); doi = hill.material; denTheoMau();
     function plate(txt) { var cv = document.createElement('canvas'); cv.width = 256; cv.height = 96; var x = cv.getContext('2d'); x.fillStyle = '#1F5FA8'; x.fillRect(0, 0, 256, 96); x.strokeStyle = '#fff'; x.lineWidth = 6; x.strokeRect(6, 6, 244, 84); x.fillStyle = '#fff'; x.font = '600 40px system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 128, 50); return new T.Mesh(new T.PlaneGeometry(1.5, .56), new T.MeshBasicMaterial({ map: CT(cv), side: T.DoubleSide })); }
     function face(up) { /* biển cảnh báo dốc theo kiểu biển Việt Nam: tam giác viền đỏ, nền vàng, hình dốc đen nằm gọn bên trong */
       var cv = document.createElement('canvas'); cv.width = 256; cv.height = 230; var x = cv.getContext('2d');
