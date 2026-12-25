@@ -13,6 +13,9 @@
     c.co=function(){c.width=Math.round(innerWidth*ti);c.height=Math.round(innerHeight*ti)};c.co();d.body.appendChild(c);requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add('len')})});return c}
   /* những mép có thật để tuyết đọng và đom đóm đậu */
   var MEP='.jbtn,.kbar,.rc,.pc,.mc,.rf,.shead-more,.btn.pri,.pj-b,.wl-img,.mx-ph,.ab-ri li,.x-cover,.pv-im';
+  /* vùng có chữ đang thấy trên màn hình: hạt sáng đi qua thì mờ hẳn, để không trông như dấu của chữ */
+  function vungChu(){var o=[],t=0;return function(x,y,now){if(now-t>.35||now<t){t=now;o=[];d.querySelectorAll('main h1,main h2,main h3,main p,main li,.hello,.role,.typed,.bio-more,.hslogan,.kbar,.nav').forEach(function(e){var r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.width>20)o.push(r)})}
+    for(var i=0;i<o.length;i++){var r=o[i];if(x>r.left-8&&x<r.right+8&&y>r.top-6&&y<r.bottom+6)return true}return false}}
   function vong(ve,nhip){var id=0,t0=0,chay=true;function b(t){if(!chay)return;id=requestAnimationFrame(b);if(t-t0<nhip-2)return;var dt=Math.min(.05,(t-t0)/1000);t0=t;ve(t/1000,dt)}
     function an(){if(d.hidden){cancelAnimationFrame(id)}else{t0=performance.now();cancelAnimationFrame(id);id=requestAnimationFrame(b)}}
     d.addEventListener('visibilitychange',an);id=requestAnimationFrame(b);return function(){chay=false;cancelAnimationFrame(id);d.removeEventListener('visibilitychange',an)}}
@@ -56,13 +59,13 @@
 
   /* ---------- Biển đêm: sao và phát quang ---------- */
   function navy(){
-    var dp=Math.min(2,devicePixelRatio||1),c=lop('sau',dp),x=c.getContext('2d'),S=[],B=[],lx=null,ly=0;
+    var dp=Math.min(2,devicePixelRatio||1),c=lop('sau',dp),x=c.getContext('2d'),S=[],B=[],lx=null,ly=0,chu=vungChu();
     function dung(){c.co();S=[];var n=Math.round(kep(innerWidth*innerHeight/12000,30,130));for(var i=0;i<n;i++){var m=Math.pow(Math.random(),3);S.push({x:Math.random(),y:Math.random(),r:.55+m*1.0,a:.3+m*.6,v:R(.25,.8),p:R(0,6.3),n:Math.random()<.3?.6:.12,z:.02+m*.05,am:Math.random()<.25})}}
     dung();
     function bui(X,Y,n,q){for(var i=0;i<n;i++)B.push({x:X+R(-9,9),y:Y+R(-9,9),vx:R(-7,7)+q.x*.10,vy:R(-7,7)+q.y*.10,t:0,l:R(1.1,2.6),r:R(.5,1.5)});if(B.length>150)B.splice(0,B.length-150)}
     var bo=[nghe(window,'resize',dung),nghe(window,'pointermove',function(e){if(lx!==null){var a=e.clientX-lx,b=e.clientY-ly,s=Math.hypot(a,b);if(s<14)return;bui(e.clientX,e.clientY,Math.min(4,1+s/26|0),{x:a,y:b})}lx=e.clientX;ly=e.clientY},{passive:true})];
     function ve(t,dt){dt=dt||0;x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,innerWidth,innerHeight);var W=innerWidth,Q=innerHeight;
-      S.forEach(function(s){var y=((s.y*Q-scrollY*s.z)%Q+Q)%Q,a=s.a*(1-s.n+s.n*(.5+.5*Math.sin(t*s.v+s.p)))*(1-.45*y/Q);x.fillStyle=(s.am?'rgba(255,232,196,':'rgba(224,234,255,')+a+')';x.beginPath();x.arc(s.x*W,y,s.r,0,6.3);x.fill()});
+      S.forEach(function(s){var y=((s.y*Q-scrollY*s.z)%Q+Q)%Q,a=(chu(s.x*W,y,t)?.22:1)*s.a*(1-s.n+s.n*(.5+.5*Math.sin(t*s.v+s.p)))*(1-.45*y/Q);x.fillStyle=(s.am?'rgba(255,232,196,':'rgba(224,234,255,')+a+')';x.beginPath();x.arc(s.x*W,y,s.r,0,6.3);x.fill()});
       for(var i=B.length;i--;){var b=B[i];b.t+=dt;if(b.t>b.l){B.splice(i,1);continue}b.vx*=.97;b.vy*=.97;b.x+=b.vx*dt;b.y+=b.vy*dt;var u=b.t/b.l,a=Math.min(1,u*7)*Math.pow(1-u,1.6);
         var g=x.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*6);g.addColorStop(0,'rgba(120,226,232,'+.5*a+')');g.addColorStop(1,'rgba(90,190,220,0)');x.fillStyle=g;x.beginPath();x.arc(b.x,b.y,b.r*6,0,6.3);x.fill();x.fillStyle='rgba(214,252,250,'+.85*a+')';x.beginPath();x.arc(b.x,b.y,b.r*.75,0,6.3);x.fill()}}
     ve(3);return [c,it?null:vong(ve,33),bo]}
@@ -87,7 +90,7 @@
 
   /* ---------- Giáng sinh: tuyết đọng ---------- */
   function noel(){
-    var dp=Math.min(2,devicePixelRatio||1),c=lop('sau',dp),x=c.getContext('2d'),truoc=lop('truoc',dp),y=truoc.getContext('2d'),F=[],M=[],V=[],co=false,hop=d.createElement('div'),TB=0;hop.className='kt-dong';hop.setAttribute('aria-hidden','true');d.body.appendChild(hop);
+    var dp=Math.min(2,devicePixelRatio||1),c=lop('sau',dp),x=c.getContext('2d'),truoc=lop('truoc',dp),y=truoc.getContext('2d'),F=[],M=[],V=[],co=false,chu=vungChu(),hop=d.createElement('div'),TB=0;hop.className='kt-dong';hop.setAttribute('aria-hidden','true');d.body.appendChild(hop);
     var n=Math.round(kep(innerWidth/22,20,64));
     function bong(f,dau){f.z=Math.pow(Math.random(),1.8);f.r=.55+f.z*1.55;f.v=13+f.z*30;f.x=R(-40,innerWidth+40);f.y=dau?R(0,innerHeight):-6;f.p=R(0,6.3);f.w=R(.35,.9);f.a=.28+f.z*.55;return f}
     for(var i=0;i<n;i++)F.push(bong({},true));
@@ -109,7 +112,7 @@
     var bo=[nghe(window,'resize',function(){c.co();truoc.co();lai()}),nghe(window,'load',lai),function(){ro&&ro.disconnect();M.forEach(function(m){m.bo()});hop.remove();truoc.remove()}],dem=0;
     M.forEach(function(m){if(it)m.h=.8;veMep(m)});
     function ve(t,dt){dt=dt||0;TB+=dt;var W=innerWidth,Q=innerHeight,gio=7*Math.sin(t*.13)+4*Math.sin(t*.37);x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,Q);
-      F.forEach(function(f){f.y+=f.v*dt;f.x+=(gio*(.4+f.z)+Math.sin(t*f.w+f.p)*7)*dt;if(f.y>Q+8||f.x<-60||f.x>W+60)bong(f);x.fillStyle='rgba(255,255,255,'+f.a+')';x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill()});
+      F.forEach(function(f){f.y+=f.v*dt;f.x+=(gio*(.4+f.z)+Math.sin(t*f.w+f.p)*7)*dt;if(f.y>Q+8||f.x<-60||f.x>W+60)bong(f);var dich=chu(f.x,f.y,t)?.12:1;f.m=f.m===undefined?dich:f.m+(dich-f.m)*Math.min(1,dt*5);x.fillStyle='rgba(255,255,255,'+f.a*f.m+')';x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill()});
       if(V.length||co){co=V.length>0;y.setTransform(dp,0,0,dp,0,0);y.clearRect(0,0,W,Q)} /* lớp trước chữ chỉ dùng lúc tuyết trên nút bị rũ xuống */
       for(var i=V.length;i--;){var v=V[i];v.t+=dt;if(v.t>v.l){V.splice(i,1);continue}v.vy+=190*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;y.fillStyle='rgba(255,255,255,'+.85*(1-v.t/v.l)+')';y.beginPath();y.arc(v.x,v.y,v.r,0,6.3);y.fill()}
       dem+=dt;if(dem>.4){M.forEach(function(m){var r=m.e.getBoundingClientRect();if(Math.abs(r.left+scrollX-m.X)>1||Math.abs(r.width-m.W)>1||(Math.abs(r.top+scrollY-m.Y)>1&&!m.e.matches(':hover')))dat(m);m.h=Math.min(1,m.h+(1-m.h)*dem/26+dem/200);veMep(m)});dem=0}}
