@@ -124,7 +124,7 @@
     waves.forEach(function (w) { w.userData.m.color.setHex(c.song || w.userData.goc); });
     var tet = p === 'tet'; vatLieu.forEach(function (v) { var m = v.m, h = v.h;
       if (v.kinh) { m.emissive.setHex(toi ? 0xFFC36B : 0); m.emissiveIntensity = toi ? v.kinh : 0; }
-      if (v.la) m.color.setHex(tet && v.la === 1 ? (v.dinh ? 0xFBC3CF : 0xF08FA6) : tet && v.la === 2 ? (v.dinh ? 0xFFE37A : 0xF6C531) : h);
+      if (v.la) m.color.setHex(tet && v.la === 1 ? (v.dinh ? 0xF0688A : 0xD63A63) : tet && v.la === 2 ? (v.dinh ? 0xFFDB45 : 0xF5B80F) : h);
       if (v.nuoc) m.color.setHex(c.bien || 0xffffff); });
     var dn = toi; den.visible = dn; quang.forEach(function (g) { g.visible = dn; }); denDem.forEach(function (d) { d.visible = p === 'noel'; }); }
   /* đèn pha trên mặt đường và quầng sáng ấm dưới chân công trình: chỉ có ở bảng tối */
@@ -678,16 +678,16 @@
   var gIco = [new T.IcosahedronGeometry(1, 1), new T.IcosahedronGeometry(1, 0)], gTr = new T.CylinderGeometry(.13, .19, 1, 7), gCone = new T.ConeGeometry(1, 1.5, 8), gFl = new T.SphereGeometry(.11, 6, 5), greens = [C.g1, C.g2, C.g3, C.g4];
   var hat2 = 7; function rnd2() { hat2 = (hat2 * 48271) % 2147483647; return hat2 / 2147483647; } /* dãy ngẫu nhiên riêng: không làm xê dịch bố cục đã có */
   var denCay = null; function dayDen(g) { /* dây đèn vàng nhỏ quấn quanh cây thông, chỉ sáng ở bảng Giáng sinh */
-    if (!denCay) { var P = [], k; for (k = 0; k < 26; k++) { var h = k / 26, r = (1.02 - h * .78), a = k * 1.35; P.push(Math.cos(a) * r, .62 + h * 2.35, Math.sin(a) * r); } var ge = new T.BufferGeometry(); ge.setAttribute('position', new T.Float32BufferAttribute(P, 3)); denCay = [ge, new T.PointsMaterial({ color: 0xFFD08A, size: 3.4 * Math.min(devicePixelRatio || 1, 2), sizeAttenuation: false, map: vetSang(), transparent: true, depthWrite: false, blending: T.AdditiveBlending })]; }
+    if (!denCay) { var P = [], k; for (k = 0; k < 26; k++) { var h = k / 26, r = (1.02 - h * .78), a = k * 1.35; P.push(Math.cos(a) * r, .62 + h * 2.35, Math.sin(a) * r); } var ge = new T.BufferGeometry(); ge.setAttribute('position', new T.Float32BufferAttribute(P, 3)); denCay = [ge, new T.PointsMaterial({ color: 0xFFD08A, size: 4.6 * Math.min(devicePixelRatio || 1, 2), sizeAttenuation: false, map: vetSang(), transparent: true, depthWrite: false, blending: T.AdditiveBlending })]; }
     var d = new T.Points(denCay[0], denCay[1]); d.visible = false; g.add(d); denDem.push(d); }
   function tree() {
     var g = new T.Group(), k = rnd();
     if (k < .6) {
       var c = greens[(rnd() * 3) | 0], hoa = rnd2(); g.add(mesh(gTr, M(C.trunk), 0, .5, 0));
-      [[0, 1.55, 0, 1], [.55, 1.25, .2, .68], [-.5, 1.3, -.25, .74], [.05, 2.25, -.05, .66]].forEach(function (b, j) { var m = mesh(gIco[0], M(j === 3 ? C.g3 : c, { roughness: .851 + (hoa < .34 ? .001 : hoa < .55 ? .002 : 0) + (j === 3 ? .0001 : 0) }), b[0], b[1], b[2]); m.scale.setScalar(b[3]); m.rotation.y = rnd() * 6; g.add(m); });
+      [[0, 1.55, 0, 1], [.55, 1.25, .2, .68], [-.5, 1.3, -.25, .74], [.05, 2.25, -.05, .66]].forEach(function (b, j) { var m = mesh(gIco[0], M(j === 3 ? C.g3 : c, { roughness: .851 + (hoa < .13 ? .001 : hoa < .66 ? .002 : 0) + (j === 3 ? .0001 : 0) }), b[0], b[1], b[2]); m.scale.setScalar(b[3]); m.rotation.y = rnd() * 6; g.add(m); });
     } else if (k < .84) {
       g.add(mesh(gTr, M(C.trunk), 0, .4, 0));
-      [[1.05, .95, C.g4], [.82, 1.75, C.g2], [.56, 2.5, C.g2]].forEach(function (b) { var m = mesh(gCone, M(b[2]), 0, b[1] + .3, 0); m.scale.set(b[0], 1, b[0]); g.add(m); }); if (rnd2() < .3) dayDen(g);
+      [[1.05, .95, C.g4], [.82, 1.75, C.g2], [.56, 2.5, C.g2]].forEach(function (b) { var m = mesh(gCone, M(b[2]), 0, b[1] + .3, 0); m.scale.set(b[0], 1, b[0]); g.add(m); }); if (rnd2() < .75) dayDen(g);
     } else {
       [[0, .42, 0, .62], [.6, .32, .2, .44], [-.5, .3, .3, .4]].forEach(function (b) { var m = mesh(gIco[1], M(greens[(rnd() * 4) | 0]), b[0], b[1], b[2]); m.scale.set(b[3], b[3] * .78, b[3]); g.add(m); });
       if (rnd() < .7) [0xFFFFFF, 0xFFD23F, 0xFF8FA3].forEach(function (c, j) { g.add(mesh(gFl, M(c, SM), .9 + j * .34, .2, -.5 + rnd())); });

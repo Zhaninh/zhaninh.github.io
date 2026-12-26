@@ -149,7 +149,7 @@ function anh(){var c=getComputedStyle(d.body).backgroundColor.match(/[\d.]+/g)||
     if(el.tagName==='A'){el.href='mailto:'+m}else{el.textContent=m}});}
   if(document.readyState!=='loading')fix();else document.addEventListener('DOMContentLoaded',fix);
   document.addEventListener('contextmenu',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('img,picture,canvas,svg,figure,video')||getComputedStyle(t).backgroundImage!=='none'||(t.querySelector&&t.querySelector(':scope > img')))e.preventDefault()},true);
-  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()});
+  document.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.closest&&t.closest('img,a,canvas'))e.preventDefault()});
 })();
 
 /* bước vào tranh (25/12/2026): bấm một ảnh dự án thì chính bức ảnh đó phóng ra kín màn hình rồi mở sang trang dự án; bấm quay lại thì khung tranh thu về đúng chỗ cũ trong danh sách.

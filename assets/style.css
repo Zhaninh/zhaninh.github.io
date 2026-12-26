@@ -1521,7 +1521,7 @@ img,picture,figure img{-webkit-user-select:none;user-select:none}
 /* ===== Bảng màu =====
    Cỏ bốn lá là giao diện gốc (:root), không thêm gì. Các bảng khác giữ nguyên mọi nét của giao diện gốc (lưới, đĩa, vòng xoay, viền chạy sáng ở nút
    Hành trình, quầng sáng) và chỉ đổi màu; cộng thêm đúng một hiện tượng tự nhiên, thưa và chậm, vẽ trong ambient.js:
-   forest: nắng xuyên sương · reef: ánh nước, càng xuống càng sâu · navy: sao và mặt nước phát quang · dusk: đom đóm nháy cùng nhịp · noel: băng tuyết ngoài kính, ánh nến theo tay · tet: cánh đào và nét vàng thếp.
+   forest: nắng xuyên sương · reef: ánh nước, càng xuống càng sâu · navy: sao và mặt nước phát quang · dusk: đom đóm nháy cùng nhịp · noel: dây đèn, đèn nhoè sau kính, băng tuyết · tet: mai vàng, xác pháo hồng, giấy hồng điều rắc vàng.
    Bảng sáng: clover, forest, reef, tet. Bảng tối: navy, dusk, noel (main.js xếp hai nhóm trong bảng chọn). Chân trang đảo sáng tối so với thân trang.
    Không vẽ biểu tượng hay hình minh hoạ. --tren: màu đầu trang, tan vào --paper. --sang: ánh sáng sau chân dung. --neon2, --neon3: hai màu của viền chạy sáng. */
 [data-pal="forest"]{--paper:#F5F9F2;--card:#FDFEFB;--ink:#12261C;--ink2:#3A4F43;--mute:#485A4F;--line:#D3E2D1;--leaf:#1F613A;--leaf-mid:#5A9657;--leaf-bright:#E3AE4C;--leaf-soft:#E1EEDD;--leaf-tint:#EAF4E7;
@@ -1536,12 +1536,12 @@ img,picture,figure img{-webkit-user-select:none;user-select:none}
 [data-pal="dusk"]{--paper:#111714;--card:#19211C;--ink:#ECECE0;--ink2:#BDC4B8;--mute:#929C8F;--line:#2B352E;--leaf:#C9D08E;--leaf-mid:#A0AB62;--leaf-bright:#C9D08E;--leaf-soft:#232C25;--leaf-tint:#0D120F;
   --btn:#ECECE0;--btn-ink:#111714;--btn-hover:#FFFFFF;--night:#0B100D;--on-night:#ECECE0;--glow:#C9D08E;--glow2:#E2E6B6;--on-glow:#111714;--lime:#C9D08E;--lime2:#A0AB62;--btn-acc:#62692B;--chh:#1D2620;--chh-l:#2F3B32;--disc1:#C9D0BE;--disc2:#9DAA94;--disc3:#66785F;--band:#151C18;
   --tren:#0B0F0D;--sang:rgba(104,132,108,.26);--jnen:#090D0B;--neon2:#F4F7C2;--neon3:#7FC7A0;color-scheme:dark}
-[data-pal="noel"]{--paper:#10252C;--card:#18343D;--ink:#F4F1E8;--ink2:#C9D5D8;--mute:#9DB2B8;--line:#2A4A54;--leaf:#F0C487;--leaf-mid:#CFA068;--leaf-bright:#F0C487;--leaf-soft:#1F404A;--leaf-tint:#0B1C22;
-  --btn:#A3262F;--btn-ink:#FFF6E8;--btn-hover:#BC333C;--night:#0A1A20;--on-night:#F4F1E8;--glow:#FFCF8F;--glow2:#FFE2B8;--on-glow:#10252C;--lime:#F0C487;--lime2:#CFA068;--btn-acc:#FFE2B8;--chh:#1B3A44;--chh-l:#2B525E;--disc1:#FFE9C4;--disc2:#F3B56F;--disc3:#B9523A;--band:#142D35;
-  --tren:#081820;--sang:rgba(255,168,92,.24);--jnen:#0B181D;--neon2:#FFE6BE;--neon3:#F06A5E;color-scheme:dark}
-[data-pal="tet"]{--paper:#FCF8F2;--card:#FFFFFF;--ink:#2B1512;--ink2:#5A3E38;--mute:#765B52;--line:#EADBCB;--leaf:#A61E22;--leaf-mid:#BE8A34;--leaf-bright:#D9A441;--leaf-soft:#F8E8DB;--leaf-tint:#FBF1E6;
-  --btn:#9E1B20;--btn-hover:#B7262B;--night:#4F0D12;--on-night:#FBEFD9;--glow:#F0C56A;--glow2:#F8DFA6;--on-glow:#3A0D0F;--lime:#F3CF83;--lime2:#D9A441;--btn-acc:#F5D48A;--chh:#F6E6D6;--chh-l:#E6CDB4;--disc1:#FFF0EC;--disc2:#F6C3C9;--disc3:#DE8292;--band:#F8EDE1;
-  --tren:#F7DDD6;--sang:rgba(255,240,214,.8);--jnen:#3A0B0E;--neon2:#FFE9B0;--neon3:#F08FA6}
+[data-pal="noel"]{--paper:#0E2620;--card:#153329;--ink:#F7F0E2;--ink2:#D5DCD0;--mute:#A7B7AB;--line:#2A4B3E;--leaf:#F0C487;--leaf-mid:#CFA068;--leaf-bright:#F0C487;--leaf-soft:#1D4235;--leaf-tint:#0A1D18;
+  --btn:#A3202B;--btn-ink:#FFF6E8;--btn-hover:#BC2F3A;--night:#4A1018;--on-night:#F9EFE0;--glow:#FFCF8F;--glow2:#FFE2B8;--on-glow:#0E2620;--lime:#F0C487;--lime2:#CFA068;--btn-acc:#FFE2B8;--chh:#1A3C30;--chh-l:#2A5243;--disc1:#FFC98A;--disc2:#B8252F;--disc3:#5C0E17;--band:#102C24;
+  --tren:#081A1C;--sang:rgba(255,168,92,.20);--jnen:#0B1D18;--neon2:#FFE6BE;--neon3:#F06A5E;color-scheme:dark}
+[data-pal="tet"]{--paper:#FFFBEE;--card:#FFFFFF;--ink:#2C1410;--ink2:#5B3D33;--mute:#76594B;--line:#EEDDB4;--leaf:#B0141B;--leaf-mid:#C98A0E;--leaf-bright:#F6BE1C;--leaf-soft:#FDEFC4;--leaf-tint:#FFF6DC;
+  --btn:#B3141C;--btn-hover:#C9212A;--night:#8E1018;--on-night:#FFF1CF;--glow:#FFD34D;--glow2:#FFE595;--on-glow:#4A080C;--lime:#FFD75A;--lime2:#F0B11A;--btn-acc:#FFDD70;--chh:#FBEBBE;--chh-l:#EFD487;--disc1:#FFF3B4;--disc2:#FACD37;--disc3:#E3A016;--band:#FDF1CC;
+  --tren:#FFE9A8;--sang:rgba(255,240,176,.9);--jnen:#3A0709;--neon2:#FFE9A0;--neon3:#F6BE1C}
 [data-pal="navy"],[data-pal="dusk"],[data-pal="noel"]{--rim:inset 0 1px 0 rgba(255,255,255,.05)}
 /* giấy: lưới của giao diện gốc nhuộm theo bảng, đầu trang đậm hơn rồi tan dần */
 html[data-pal] body{background:linear-gradient(color-mix(in srgb,var(--leaf-mid) 6%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,color-mix(in srgb,var(--leaf-mid) 6%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(var(--tren),var(--paper) 900px) no-repeat var(--paper)}
@@ -1682,7 +1682,7 @@ html:active-view-transition-type(ra)::view-transition-group(bia){animation:tranh
    9. Chân trang của các bảng thêm đảo sáng tối so với thân trang, để trang có điểm kết rõ (bảng gốc giữ nguyên) */
 [data-pal="navy"] .foot{--paper:#E9DAB4;--card:#F2E7C9;--ink:#131C2E;--ink2:#38404F;--mute:#5B5747;--line:#CDB886;--leaf:#674811;--leaf-mid:#86631F;--leaf-bright:#86631F;--leaf-soft:#DFCB9A;--lime:#CFAE66;--lime2:#C09A4C}
 [data-pal="noel"] .foot{--paper:#E8F0F3;--card:#F6FAFB;--ink:#12303A;--ink2:#3B545C;--mute:#53686F;--line:#C6D7DD;--leaf:#A3262F;--leaf-mid:#B8583A;--leaf-bright:#B8583A;--leaf-soft:#D9E6EB;--lime:#F6C98F;--lime2:#E8AE6C}
-[data-pal="tet"] .foot{--paper:#6E1217;--card:#7F191F;--ink:#FBEFD9;--ink2:#EBD0B4;--mute:#DDB597;--line:#93393A;--leaf:#F3CF83;--leaf-mid:#E0B25A;--leaf-bright:#F0C56A;--leaf-soft:#85201F;--lime:#D9A441;--lime2:#B9812B}
+[data-pal="tet"] .foot{--paper:#8E1018;--card:#A01A22;--ink:#FFF1CF;--ink2:#EBD0B4;--mute:#DDB597;--line:#B0403C;--leaf:#FFD96E;--leaf-mid:#E0B25A;--leaf-bright:#F0C56A;--leaf-soft:#85201F;--lime:#D9A441;--lime2:#B9812B}
 [data-pal="forest"] .foot{--paper:#17382A;--card:#1F4635;--ink:#EDF5E9;--ink2:#C4D6C6;--mute:#A3BAA8;--line:#2F5742;--leaf:#F2CF7E;--leaf-mid:#D9B45C;--leaf-bright:#F2CF7E;--leaf-soft:#254B39;--lime:#B99443;--lime2:#9A7930}
 [data-pal="reef"] .foot{--paper:#0B3A46;--card:#114855;--ink:#EAF6F5;--ink2:#BFDADC;--mute:#A0C4C8;--line:#23606D;--leaf:#F9BFAC;--leaf-mid:#EE8E72;--leaf-bright:#F5B7A3;--leaf-soft:#16505D;--lime:#C96A50;--lime2:#A9523A}
 :is([data-pal="navy"],[data-pal="noel"],[data-pal="tet"],[data-pal="forest"],[data-pal="reef"]) .foot{background:var(--paper);color:var(--ink);border-top:0}
@@ -1719,3 +1719,18 @@ html.day-bien .foot{background:none} /* rạn san hô: ambient.js vẽ đáy bi�
 .pal-pop .pal-n~.pal-n{margin-top:6px;border-top:1px solid var(--line);padding-top:14px}
 [data-pal="tet"] .foot .fc1 .fq::before{line-height:1.3;top:-23px}
 [data-pal="reef"] .sh-n{color:#A94227}
+
+/* 15. Hai dải đỏ: nhung đỏ ở Giáng sinh, giấy hồng điều rắc vàng ở Tết. Màu chữ trong dải khai lại theo nền đỏ */
+[data-pal="noel"] :is(.news,.belief.dir){--card:#5E1620;--ink2:#EDD8CC;--mute:#D3B4A8;--line:#7A2C34;--leaf-soft:#6A1C26;--chh:#6A1C26;--chh-l:#84333C;background:linear-gradient(180deg,#3B0C13,#541420 34%,#4A1019);border-color:#6E2730}
+[data-pal="tet"] :is(.news,.belief.dir){--paper:#A8121A;--card:#BB2028;--ink:#FFF3D6;--ink2:#FFE0BC;--mute:#F7CBA6;--line:#CB4A44;--leaf:#FFDB73;--leaf-mid:#F0B93A;--leaf-bright:#FFD34D;--leaf-soft:#C02A30;--leaf-tint:#B31A22;--lime:#E0A021;--lime2:#C98A0E;--chh:#C02A30;--chh-l:#D4544C;--btn:#FFE08A;--btn-ink:#5B0A0F;--btn-hover:#FFEBB0;--btn-acc:#8E1018;background:#A8121A;border-color:#C8963A;color:var(--ink)}
+[data-pal="tet"] :is(.news,.belief.dir,.foot){position:relative;isolation:isolate}
+.kt-vang{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.kt-vanh{position:absolute;left:-11%;width:122%;bottom:0;margin-bottom:-14%;aspect-ratio:1;height:auto;pointer-events:none;opacity:.62;animation:spin 360s linear infinite}
+[data-pal="tet"] .portrait .orbit{border-color:transparent}
+@media (prefers-reduced-motion:reduce){.kt-vanh{animation:none}}
+@media print{.kt-vang,.kt-vanh{display:none}}
+[data-pal="tet"] :is(.news,.belief.dir) .sh-n{background-image:radial-gradient(420px circle at var(--gx,70vw) var(--gy,30vh),#FFF3C4,#FFD45C 40%,#E9AE3C 80%)}
+
+/* 16. Chữ trên trang không bôi đen được khi giữ chuột kéo; riêng email, ô nhập và đoạn trích dẫn vẫn chép được */
+body{-webkit-user-select:none;user-select:none}
+:is(input,textarea,pre,code,[contenteditable],a[href^="mailto:"],.kbar .m,span.mx,.cite,.bib){-webkit-user-select:text;user-select:text}
