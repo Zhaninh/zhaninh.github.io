@@ -40,6 +40,12 @@ for ten, b in bang.items():
             if t < 4.5: loi.append(f"bảng {ten}: {c} trên {n} chỉ đạt {t:.2f}")
 ten_js = set(re.findall(r"\['(\w+)','[^']+','[^']+',\[", js[:3000]))
 if ten_js != set(bang) | {"clover"}: loi.append(f"bảng màu trong main.js {sorted(ten_js)} khác style.css {sorted(bang)}")
+toi = [t for t, b in bang.items() if sang(b["--paper"]) < .2]; m = re.search(r"PAL_TOI=\[([^\]]*)\]", js)
+if not m or set(re.findall(r"\w+", m[1])) != set(toi): loi.append(f"main.js: nhóm nền tối trong bảng chọn phải là {sorted(toi)}")
+canh = doc("journey3d.js")
+for t in toi:
+    if not re.search(rf"\b{t}: \{{[^}}]*doi:", canh): loi.append(f"journey3d.js: bảng tối {t} thiếu màu đồi và mặt đất, ban đêm sẽ không thấy cảnh")
+    if f'[data-pal="{t}"]' not in css.split(".j3d-ms{background:var(--ink)")[0][-200:]: loi.append(f"style.css: bảng tối {t} chưa đảo màu nhãn ở Hành trình")
 for t in bang:
     if f"function {t}()" not in am: loi.append(f"ambient.js: thiếu hiện tượng của bảng {t}")
 print("\n".join(loi) if loi else f"ĐẠT: giao diện gốc nguyên vẹn, {len(bang)} bảng màu thêm, cặp chữ và nền thấp nhất {thap:.2f}"); sys.exit(bool(loi))

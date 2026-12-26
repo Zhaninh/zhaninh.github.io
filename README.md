@@ -34,9 +34,14 @@ check_design.py       checks the design rules before a push
 The default look (`clover`, the `:root` block of `assets/style.css`) is the original design and stays as it is: grid
 paper, ruled disc, slow orbit, running light around the Journey button, marker highlights, full-colour logo.
 The other palettes keep all of that, change only the colours (one `[data-pal="…"]` block each, plus a line in `PAL` at
-the top of `assets/main.js`) and add one natural phenomenon each in `assets/ambient.js`: leaf shadows, water light,
-stars, fireflies, snow that settles on buttons and cards. No drawings or icons in the background. Add `?mau=forest`,
-`reef`, `navy`, `dusk` or `noel` to any address to preview a palette. Run `python3 check_design.py` before pushing.
+the top of `assets/main.js`) and add one natural phenomenon each in `assets/ambient.js`, which answers the pointer:
+
+- light: `forest` sun through mist, `reef` water light that deepens down the page, `tet` peach petals and gold leaf
+- dark: `navy` glowing water, `dusk` fireflies that blink together, `noel` frost and snow that melt near the pointer
+
+The footer inverts light and dark. The Journey map follows the palette too (`CANH` in `assets/journey3d.js`): lit windows and
+headlights at night, snow at Christmas, blossom at Lunar New Year. No drawings or icons in the background. Add `?mau=<name>`
+to any address to preview a palette. Run `python3 check_design.py` before pushing.
 
 To change content, edit the data at the top of `build.py` (`WORK`, `PUBS`, `JOURNEY`,
 `STAGE_PROJECTS`, `ABOUT`) and regenerate:
