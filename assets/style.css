@@ -1727,6 +1727,7 @@ html.day-bien .foot{background:none} /* rạn san hô: ambient.js vẽ đáy bi�
 .kt-vang{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .kt-vanh{position:absolute;left:-11%;width:122%;bottom:0;margin-bottom:-14%;aspect-ratio:1;height:auto;pointer-events:none;opacity:.62;animation:spin 360s linear infinite}
 [data-pal="tet"] .portrait .orbit{border-color:transparent}
+@media (min-width:721px) and (max-width:1100px){.kt-vanh{scale:.95}}
 @media (prefers-reduced-motion:reduce){.kt-vanh{animation:none}}
 @media print{.kt-vang,.kt-vanh{display:none}}
 [data-pal="tet"] :is(.news,.belief.dir) .sh-n{background-image:radial-gradient(420px circle at var(--gx,70vw) var(--gy,30vh),#FFF3C4,#FFD45C 40%,#E9AE3C 80%)}
