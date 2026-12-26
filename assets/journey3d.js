@@ -114,7 +114,7 @@
     navy: { troi: [0x9DB6EE, 0x22304E, 1.15], sun: [0xCFDDFF, 1.45], dat: [0x1C2B47, 0x131E33, .85], doi: [0x1C2C48, 0x3D5684, 0xA9C0EE], may: 0x93A8CF, song: 0x8DF3F0, bien: 0x7F9CCB },
     dusk: { troi: [0xB9D3AE, 0x202C22, 1.05], sun: [0xE6EFC9, 1.4], dat: [0x1D2A21, 0x131B16, .85], doi: [0x223227, 0x5E7D58, 0xCFE0A8], may: 0x9DB09B, song: 0xE3EED2, bien: 0x86A396 },
     noel: { troi: [0xBFD6EE, 0x2C4450, 1.25], sun: [0xFFE9CC, 1.5], dat: [0x6E909F, 0x3D5C69, .62], doi: [0x5E8292, 0xD3E5EE, 0xF3FAFF], may: 0xC3D4E0, song: 0xF2FBFF, bien: 0x9FBCCB, tuyet: .94 },
-    reef: { dat: [0xFFFFFF, 0x9FD6DC, .72], nuoc: 1 }, tet: { sun: [0xFFF1DC, 2.15] }
+    reef: { dat: [0xFFFFFF, 0x9FD6DC, .72], nuoc: 1 }, tet: { troi: [0xFFE6BE, 0x5E1612, 1.3], sun: [0xFFEBC8, 1.9], dat: [0xB0161F, 0x7E0A11, .85], doi: [0x7E1016, 0xC4862C, 0xFFDD86], may: 0xF3CF8A, song: 0xFFE0A0, bien: 0xE4F0F0 }
   };
   function denTheoMau() { var p = document.documentElement.getAttribute('data-pal'), c = CANH[p] || {}, toi = !!c.doi, t = c.troi || [0xffffff, 0xEAF8DA, 1.55], q = c.sun || [0xffffff, 2.1];
     troi.color.setHex(t[0]); troi.groundColor.setHex(t[1]); troi.intensity = t[2]; sun.color.setHex(q[0]); sun.intensity = q[1]; ground.material.opacity = toi ? .42 : .11;
