@@ -1541,7 +1541,7 @@ img,picture,figure img{-webkit-user-select:none;user-select:none}
   --tren:#081A1C;--sang:rgba(255,168,92,.20);--jnen:#0B1D18;--neon2:#FFE6BE;--neon3:#F06A5E;color-scheme:dark}
 [data-pal="tet"]{--paper:#A3111A;--card:#B31D26;--ink:#FFF3D6;--ink2:#FFE2C0;--mute:#F9CFAC;--line:#C8463F;--leaf:#FFDB73;--leaf-mid:#F0B93A;--leaf-bright:#FFD34D;--leaf-soft:#BE2A31;--leaf-tint:#8C0D15;
   --btn:#F7CE5B;--btn-ink:#5B0A0F;--btn-hover:#FFE08A;--night:#6E080F;--on-night:#FFF1CF;--glow:#FFD34D;--glow2:#FFE595;--on-glow:#5B0A0F;--lime:#E0A021;--lime2:#C98A0E;--btn-acc:#8E1018;--chh:#AE1C24;--chh-l:#CC4A44;--disc1:#FFF3B4;--disc2:#FACD37;--disc3:#E3A016;--band:#8A0C14;
-  --tren:#860B13;--sang:rgba(255,190,74,.24);--jnen:#5A060B;--neon2:#FFF0C2;--neon3:#F6BE1C;color-scheme:dark}
+  --tren:#8E0A13;--sang:rgba(236,40,44,.34);--jnen:#5A060B;--neon2:#FFF0C2;--neon3:#F6BE1C;color-scheme:dark}
 [data-pal="navy"],[data-pal="dusk"],[data-pal="noel"],[data-pal="tet"]{--rim:inset 0 1px 0 rgba(255,255,255,.05)}
 /* giấy: lưới của giao diện gốc nhuộm theo bảng, đầu trang đậm hơn rồi tan dần */
 html[data-pal] body{background:linear-gradient(color-mix(in srgb,var(--leaf-mid) 6%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,color-mix(in srgb,var(--leaf-mid) 6%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(var(--tren),var(--paper) 900px) no-repeat var(--paper)}
