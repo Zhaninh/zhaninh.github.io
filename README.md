@@ -37,7 +37,7 @@ The other palettes keep all of that, change only the colours (one `[data-pal="â€
 the top of `assets/main.js`) and add one natural phenomenon each in `assets/ambient.js`, which answers the pointer:
 
 - light: `forest` sun through mist, `reef` water light that deepens down the page
-- dark: `navy` glowing water, `dusk` fireflies that blink together, `noel` pine green and burgundy, string lights, frost, snow that brushes off as powder, `tet` red paper with gold: apricot blossom (hoa mai), gold flecks, a bronze-drum ring around the portrait
+- dark: `navy` glowing water, `dusk` fireflies that blink together, `noel` pine green and burgundy, string lights, frost, snow that brushes off as powder, `tet` red lacquer with sprinkled gold: dust buried in the lacquer glints where the light (the pointer) falls, a few gilded apricot petals, a hand-laid gold leaf disc behind the portrait
 
 The footer inverts light and dark. The Journey map follows the palette too (`CANH` in `assets/journey3d.js`): lit windows and
 headlights at night, snow at Christmas, blossom at Lunar New Year. No drawings or icons in the background. Add `?mau=<name>`

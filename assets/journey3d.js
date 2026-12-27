@@ -114,7 +114,7 @@
     navy: { troi: [0x9DB6EE, 0x22304E, 1.15], sun: [0xCFDDFF, 1.45], dat: [0x1C2B47, 0x131E33, .85], doi: [0x1C2C48, 0x3D5684, 0xA9C0EE], may: 0x93A8CF, song: 0x8DF3F0, bien: 0x7F9CCB },
     dusk: { troi: [0xB9D3AE, 0x202C22, 1.05], sun: [0xE6EFC9, 1.4], dat: [0x1D2A21, 0x131B16, .85], doi: [0x223227, 0x5E7D58, 0xCFE0A8], may: 0x9DB09B, song: 0xE3EED2, bien: 0x86A396 },
     noel: { troi: [0xBFD6EE, 0x2C4450, 1.25], sun: [0xFFE9CC, 1.5], dat: [0x6E909F, 0x3D5C69, .62], doi: [0x5E8292, 0xD3E5EE, 0xF3FAFF], may: 0xC3D4E0, song: 0xF2FBFF, bien: 0x9FBCCB, tuyet: .94 },
-    reef: { dat: [0xFFFFFF, 0x9FD6DC, .72], nuoc: 1 }, tet: { troi: [0xFFE6BE, 0x5E1612, 1.3], sun: [0xFFEBC8, 1.9], dat: [0xB0161F, 0x7E0A11, .85], doi: [0x7E1016, 0xC4862C, 0xFFDD86], may: 0xF3CF8A, song: 0xFFE0A0, bien: 0xE4F0F0 }
+    reef: { dat: [0xFFFFFF, 0x9FD6DC, .72], nuoc: 1 }, tet: { troi: [0xFFE2C4, 0x3C0A0C, 1.2], sun: [0xFFE8CC, 1.75], dat: [0x8A0E17, 0x55060D, .88], doi: [0x5E080F, 0xA06A30, 0xEBCB90], may: 0xE2C08C, song: 0xF3DDB0, bien: 0xCFE0E0 }
   };
   function denTheoMau() { var p = document.documentElement.getAttribute('data-pal'), c = CANH[p] || {}, toi = !!c.doi, t = c.troi || [0xffffff, 0xEAF8DA, 1.55], q = c.sun || [0xffffff, 2.1];
     troi.color.setHex(t[0]); troi.groundColor.setHex(t[1]); troi.intensity = t[2]; sun.color.setHex(q[0]); sun.intensity = q[1]; ground.material.opacity = toi ? .42 : .11;
@@ -124,7 +124,7 @@
     waves.forEach(function (w) { w.userData.m.color.setHex(c.song || w.userData.goc); });
     var tet = p === 'tet'; vatLieu.forEach(function (v) { var m = v.m, h = v.h;
       if (v.kinh) { m.emissive.setHex(toi ? 0xFFC36B : 0); m.emissiveIntensity = toi ? v.kinh : 0; }
-      if (v.la) m.color.setHex(tet && v.la === 1 ? (v.dinh ? 0xF0688A : 0xD63A63) : tet && v.la === 2 ? (v.dinh ? 0xFFDB45 : 0xF5B80F) : h);
+      if (v.la) m.color.setHex(tet && v.la === 1 ? (v.dinh ? 0xD4566C : 0xA92A44) : tet && v.la === 2 ? (v.dinh ? 0xF0CE7C : 0xD9A441) : h);
       if (v.nuoc) m.color.setHex(c.bien || 0xffffff); });
     var dn = toi; den.visible = dn; quang.forEach(function (g) { g.visible = dn; }); denDem.forEach(function (d) { d.visible = p === 'noel'; }); }
   /* đèn pha trên mặt đường và quầng sáng ấm dưới chân công trình: chỉ có ở bảng tối */
