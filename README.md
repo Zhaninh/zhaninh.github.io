@@ -36,8 +36,10 @@ paper, ruled disc, slow orbit, running light around the Journey button, marker h
 The other palettes keep all of that, change only the colours (one `[data-pal="…"]` block each, plus a line in `PAL` at
 the top of `assets/main.js`) and add one natural phenomenon each in `assets/ambient.js`, which answers the pointer:
 
-- light: `forest` sun through mist, `reef` water light that deepens down the page
-- dark: `navy` glowing water, `dusk` fireflies that blink together, `noel` pine green and burgundy, string lights, frost, snow that brushes off as powder, `tet` red lacquer with sprinkled gold: dust buried in the lacquer glints where the light (the pointer) falls, a few gilded apricot petals, a hand-laid gold leaf disc behind the portrait
+- light: `forest` sun through mist, `reef` water light that deepens down the page, `tet` an everyday ivory page dressed for Tet: red lacquer with sprinkled gold in three places, a gold band, a gold leaf disc behind the portrait
+- dark: `navy` glowing water, `dusk` fireflies that blink together, `noel` an everyday night page dressed for Christmas: a pine wreath around the portrait, pine garlands with string lights, frost, snow that brushes off as powder
+
+Festive palettes decorate the page, they never repaint all of it.
 
 The footer inverts light and dark. The Journey map follows the palette too (`CANH` in `assets/journey3d.js`): lit windows and
 headlights at night, snow at Christmas, blossom at Lunar New Year. No drawings or icons in the background. Add `?mau=<name>`
